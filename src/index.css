@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  font-family: "Poppins", sans-serif;
+}
+a {
+  font-family: "Poppins", sans-serif;
+}
+button {
+  font-family: "Poppins", sans-serif;
+}
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e5e7eb; /* gray-200 */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #14b8a6; /* teal */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0d9488;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #14b8a6 #e5e7eb;
+}
+
+@keyframes loader {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+.animate-loader {
+  animation: loader 1.2s infinite ease-in-out;
+}
+
+:root {
+  --primary: #009cff; /* default accent */
+  --text: #ffffff;    /* default text */
+  --bg: #0f172a;      /* background */
+}
+@layer components {
+  .input {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-md text-sm outline-none focus:border-[#7aa320];
+  }
+}
+#movingDotsAnimation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* so it doesn't block clicks */
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.dot {
+  position: absolute;
+  border-radius: 50%;
+  animation-name: moveDot;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes moveDot {
+  to {
+    transform: translate(var(--move-x), var(--move-y));
+  }
+}
+
+
+.Goodbye {
+  overflow: hidden;
+  height: 50vh;
+  display: flex;
+  align-items: center;
+  z-index: 999999999;
+}
+
+.Goodbye__text {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  gap: 4vw;
+  padding-left: 100vw;
+}
+
+.heading-xl {
+  font-size: clamp(2.5rem, 13vw, 13rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.notch {
+  width: 120px;
+  height: 60px;
+  clip-path: polygon(
+    15% 0%,
+    85% 0%,
+    100% 50%,
+    85% 100%,
+    15% 100%,
+    0% 50%
+  );
+}
+
+.card-service {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.card-service::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  height: 6px;
+  background-color: #0f172a; /* heading color */
+  z-index: -1;
+  transition: all 400ms ease;
+  clip-path: polygon(0 0, 100% 0, 99% 100%, 1% 100%);
+}
+
+.card-service:hover::after {
+  height: 100%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
